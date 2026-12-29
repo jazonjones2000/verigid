@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #FAF9F6;
+  --color-surface: #F0EFEA;
+  --color-surface-elevated: #FFFFFF;
+  --color-ink: #1A1A1A;
+  --color-ink-secondary: #4B4B46;
+  --color-ink-muted: #66665F;
+  --color-hairline: #DEDCD3;
+  --color-hairline-strong: #C9C6BA;
+  --color-sovereign: #D99B26;
+  --color-sovereign-ink: #8A5E08;
+  --color-signal: #FF5E2B;
+  --color-signal-hover: #E14B1C;
+  --color-console: #1A1A1A;
+  --color-console-surface: #232321;
+  --color-console-border: #353531;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF9F6;
+    color: #1A1A1A;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes routeDash {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-route-dash {
+  stroke-dasharray: 6 6;
+  animation: routeDash 1.4s linear infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: pulseRing 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes orbitClockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitCounter {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes scanBeam {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+@keyframes welcomeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes coreBreathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.animate-orbit-slow {
+  transform-origin: 210px 210px;
+  animation: orbitClockwise 26s linear infinite;
+}
+
+.animate-orbit-mid {
+  transform-origin: 210px 210px;
+  animation: orbitCounter 18s linear infinite;
+}
+
+.animate-orbit-fast {
+  transform-origin: 210px 210px;
+  animation: orbitClockwise 11s linear infinite;
+}
+
+.animate-upright-slow {
+  transform-origin: 0px 0px;
+  animation: orbitCounter 26s linear infinite;
+}
+
+.animate-upright-mid {
+  transform-origin: 0px 0px;
+  animation: orbitClockwise 18s linear infinite;
+}
+
+.animate-scan-beam {
+  animation: scanBeam 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-welcome-in {
+  animation: welcomeSlideIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-core-breathe {
+  transform-origin: 210px 210px;
+  animation: coreBreathe 4s ease-in-out infinite;
+}
+
+.motion-paused .animate-orbit-slow,
+.motion-paused .animate-orbit-mid,
+.motion-paused .animate-orbit-fast,
+.motion-paused .animate-upright-slow,
+.motion-paused .animate-upright-mid,
+.motion-paused .animate-scan-beam,
+.motion-paused .animate-core-breathe,
+.motion-paused .animate-pulse-ring {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-route-dash,
+  .animate-pulse-ring,
+  .animate-orbit-slow,
+  .animate-orbit-mid,
+  .animate-orbit-fast,
+  .animate-upright-slow,
+  .animate-upright-mid,
+  .animate-scan-beam,
+  .animate-welcome-in,
+  .animate-core-breathe {
+    animation: none;
+  }
+}
+
+.console-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #4a4a44 #161614;
+}
+
+.console-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.console-scroll::-webkit-scrollbar-track {
+  background: #161614;
+}
+
+.console-scroll::-webkit-scrollbar-thumb {
+  background-color: #4a4a44;
+  border-radius: 4px;
+}

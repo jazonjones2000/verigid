@@ -1,0 +1,6 @@
+{
+  "name": "VeriGrid ID",
+  "description": "Unified digital identity and KYC/KYB API layer connecting regulated businesses directly to official government registries for instant compliance verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
